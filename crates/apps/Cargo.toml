@@ -1,0 +1,25 @@
+[package]
+name = "gnome-mcp-apps"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "GNOME .desktop application discovery, launching, URI opening, Nautilus reveal, MIME defaults, and autostart management"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+futures-util.workspace = true
+gio.workspace = true
+gnome-mcp-core.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+tokio.workspace = true
+url.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

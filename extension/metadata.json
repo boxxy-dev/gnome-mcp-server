@@ -1,0 +1,12 @@
+{
+  "uuid": "gnome-mcp-bridge@boxxy.dev",
+  "name": "GNOME MCP Bridge",
+  "description": "Zero-eval D-Bus bridge enabling gnome-mcp-server to manage GNOME windows, workspaces, window screenshots, and clipboard access safely without unsafe_mode.",
+  "shell-version": [
+    "49",
+    "50",
+    "51"
+  ],
+  "url": "https://github.com/boxxy-dev/gnome-mcp-server",
+  "version": 1
+}

@@ -1,0 +1,21 @@
+[package]
+name = "gnome-mcp-clipboard-keyring"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Wayland-aware clipboard read/write and namespace-sandboxed oo7 GNOME Keyring Secret Service tools"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+futures-util.workspace = true
+gnome-mcp-core.workspace = true
+gnome-mcp-sys-utils.workspace = true
+oo7.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+tokio.workspace = true

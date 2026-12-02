@@ -1,0 +1,21 @@
+[package]
+name = "gnome-mcp-windows"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "GNOME window management, workspaces, 9-way snapping/tiling, multi-monitor window placement, and Overview control"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+futures-util.workspace = true
+gnome-mcp-core.workspace = true
+gnome-mcp-sys-utils.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zbus.workspace = true

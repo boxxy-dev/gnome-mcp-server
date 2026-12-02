@@ -1,0 +1,30 @@
+# Rust / Cargo build artifacts
+/target
+**/*.rs.bk
+
+# GNOME Shell extension packaging & compiled schemas
+/build
+/*.zip
+*.shell-extension.zip
+extension/schemas/gschemas.compiled
+
+# Local dev, AI harness & Nix artifacts
+/DEV
+.claude
+.opencode
+.geminiignore
+result
+result-*
+
+# Local configs & environment secrets (keep config.example.toml tracked)
+/config.toml
+/config.local.toml
+gnome-mcp-config.toml
+.env
+.env.*
+
+# Editor & OS swap files
+.DS_Store
+*~
+*.swp
+*.swo

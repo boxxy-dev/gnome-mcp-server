@@ -1,0 +1,21 @@
+[package]
+name = "gnome-mcp-a11y"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "AT-SPI2 semantic desktop widget tree inspection, accessible actions, and portal-consented Mutter RemoteDesktop input"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ashpd.workspace = true
+futures-util.workspace = true
+gnome-mcp-core.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+tokio.workspace = true
+zbus.workspace = true

@@ -1,0 +1,26 @@
+[package]
+name = "gnome-mcp-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Ghostty/Boxxy-style +action CLI parser and headless diagnostics for gnome-mcp-server"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+clap.workspace = true
+clap_complete.workspace = true
+clap_complete_nushell.workspace = true
+gnome-mcp-core.workspace = true
+gnome-mcp-sys-utils.workspace = true
+rmcp = { workspace = true, features = ["client"] }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

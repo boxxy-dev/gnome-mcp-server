@@ -1,0 +1,19 @@
+[package]
+name = "gnome-mcp-shell-ext"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "GNOME Shell Extensions discovery, state/error inspection, enable/disable, and preferences launcher"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+futures-util.workspace = true
+gnome-mcp-core.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+zbus.workspace = true

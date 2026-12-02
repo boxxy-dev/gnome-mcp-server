@@ -1,0 +1,22 @@
+[package]
+name = "gnome-mcp-display"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Mutter DisplayConfig monitor topology/scaling/refresh, screen/keyboard brightness, Night Light, and RAII idle inhibition"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+futures-util.workspace = true
+gio.workspace = true
+gnome-mcp-core.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+zbus.workspace = true

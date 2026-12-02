@@ -1,0 +1,22 @@
+[package]
+name = "gnome-mcp-notifications"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Desktop notifications, Do Not Disturb, screen lock, idle status, and session power actions"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+futures-util.workspace = true
+gio.workspace = true
+gnome-mcp-core.workspace = true
+gnome-mcp-sys-utils.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+tokio.workspace = true
+zbus.workspace = true

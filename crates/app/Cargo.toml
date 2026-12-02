@@ -1,0 +1,37 @@
+[package]
+name = "gnome-mcp-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Full-spectrum Model Context Protocol (MCP) server for the GNOME Desktop Environment"
+license.workspace = true
+
+[[bin]]
+name = "gnome-mcp-server"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+env_logger.workspace = true
+gnome-mcp-a11y = { path = "../a11y" }
+gnome-mcp-apps = { path = "../apps" }
+gnome-mcp-audio-media = { path = "../audio_media" }
+gnome-mcp-capture = { path = "../capture" }
+gnome-mcp-cli = { path = "../cli" }
+gnome-mcp-clipboard-keyring = { path = "../clipboard_keyring" }
+gnome-mcp-connectivity = { path = "../connectivity" }
+gnome-mcp-core.workspace = true
+gnome-mcp-display = { path = "../display" }
+gnome-mcp-notifications = { path = "../notifications" }
+gnome-mcp-pim = { path = "../pim" }
+gnome-mcp-search = { path = "../search" }
+gnome-mcp-settings = { path = "../settings" }
+gnome-mcp-shell-ext = { path = "../shell_ext" }
+gnome-mcp-sys-utils.workspace = true
+gnome-mcp-windows = { path = "../windows" }
+log.workspace = true
+rmcp.workspace = true
+tokio.workspace = true

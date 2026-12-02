@@ -1,0 +1,79 @@
+# GNOME MCP Server — Example Configuration
+# Copy to ~/.config/gnome-mcp-server/config.toml to customize behavior.
+# Changes to config.toml are hot-reloaded automatically (500ms debounce) and push
+# `notifications/tools/list_changed` to connected MCP clients.
+
+[general]
+# When true, strips all mutating and destructive tools from the server router.
+read_only = false
+
+[capture]
+# Maximum long-edge dimension (pixels) for inline multimodal screenshots returned to LLMs.
+max_inline_dimension = 1920
+# Encoding format for inline multimodal screenshots: "webp" or "png".
+inline_format = "webp"
+
+[domains]
+windows = true
+display = true
+capture = true
+settings = true
+apps = true
+shell_ext = true
+audio_media = true
+connectivity = true
+notifications = true
+pim = true
+search = true
+clipboard_keyring = true
+a11y = true
+
+[pim]
+# Default lookahead/lookbehind window for `gnome://calendar/agenda` resource.
+calendar_days_ahead = 30
+calendar_days_behind = 0
+tasks_include_completed = false
+# Default lookback window (days) and max items for `mail_list_messages` / `gnome://mail/inbox`.
+mail_days_back = 7
+mail_max_list_results = 50
+# Optional explicit Evolution Data Server `source_uid` overrides for write operations
+# (discoverable via `pim_list_sources`). When omitted, writable GNOME Online Accounts /
+# remote synced sources are preferred automatically ahead of offline local sources.
+# default_calendar_source_uid = ""
+# default_task_list_source_uid = ""
+# default_address_book_source_uid = ""
+# Optional default mail account ID (from `mail_list_accounts`, e.g., "goa:account_..." or a custom ID).
+# default_mail_account_id = ""
+
+# Optional manual IMAP/SMTP accounts for providers not managed by GNOME Online Accounts
+# (e.g., Proton Mail Bridge, Fastmail App Password, or custom IMAP).
+# Store the password securely via `keyring_store_secret` with attributes:
+#   { "service": "gnome-mcp-mail", "account": "work-imap" }
+# [[pim.mail_accounts]]
+# id = "work-imap"
+# email = "user@example.com"
+# display_name = "Example User"
+# imap_host = "imap.example.com"
+# imap_port = 993
+# imap_tls = "tls"       # "tls" (993), "starttls" (143), or "none" (127.0.0.1 / ::1 bridges only)
+# smtp_host = "smtp.example.com"
+# smtp_port = 587
+# smtp_tls = "starttls"  # "starttls" (587), "tls" (465), or "none" (loopback bridges only)
+
+[security]
+# Explicit tool names to disable individually (e.g., ["window_close", "trash_move_item"]).
+disabled_tools = []
+# High-impact session power actions (logout, suspend, reboot, poweroff) require explicit opt-in.
+allow_session_power_actions = false
+# Wayland RemoteDesktop pointer/keyboard synthesis requires both this flag AND GNOME's portal prompt.
+allow_remote_desktop_input = false
+# GSettings schemas blocked from mutation via `gsettings_set` / `gsettings_reset`.
+gsettings_denylist = [
+    "org.gnome.desktop.lockdown",
+]
+
+[security.keyring]
+# Strictly isolate keyring reads/writes/deletes to secrets tagged with `managed_by = "gnome-mcp-server"`.
+strict_namespace = true
+# Allow reading arbitrary login keyring items without the `managed_by` tag (NOT recommended).
+allow_unscoped_read = false

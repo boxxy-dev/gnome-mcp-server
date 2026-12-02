@@ -1,0 +1,135 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sys_utils",
+    "crates/core",
+    "crates/settings",
+    "crates/notifications",
+    "crates/apps",
+    "crates/clipboard_keyring",
+    "crates/windows",
+    "crates/display",
+    "crates/capture",
+    "crates/shell_ext",
+    "crates/audio_media",
+    "crates/connectivity",
+    "crates/search",
+    "crates/pim",
+    "crates/a11y",
+    "crates/cli",
+    "crates/app",
+    "crates/scenario_runner",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+authors = ["Boxxy Dev <miifrommera@gmail.com>"]
+license = "MIT"
+
+[workspace.lints.rust]
+rust_2018_idioms = "deny"
+unused_must_use = "deny"
+unreachable_pub = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+correctness = { level = "warn", priority = -1 }
+suspicious = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+pedantic = "warn"
+type_complexity = "warn"
+nursery = "warn"
+
+[workspace.dependencies]
+gnome-mcp-sys-utils = { path = "crates/sys_utils" }
+gnome-mcp-core = { path = "crates/core" }
+
+arc-swap = "1.9.5"
+ashpd = { version = "0.14.3", default-features = false, features = [
+    "tokio",
+    "clipboard",
+    "inhibit",
+    "notification",
+    "open_uri",
+    "remote_desktop",
+    "screencast",
+    "screenshot",
+    "settings",
+    "trash",
+    "wallpaper",
+] }
+async-imap = { version = "0.12.0", default-features = false, features = ["runtime-tokio"] }
+base64 = "0.23.1"
+calcard = { git = "https://github.com/stalwartlabs/stalwart", tag = "v1.2.2", default-features = false, features = ["tzdb-bundle"] }
+chrono = { version = "0.4.45", features = ["serde"] }
+clap = { version = "4.6.10", features = ["derive"] }
+clap_complete = "4.6.12"
+clap_complete_nushell = "4.6.3"
+env_logger = "0.11.12"
+futures-util = "0.3.34"
+gio = { version = "0.22.11", features = ["v2_80"] }
+glib = "0.22.11"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+lettre = { version = "0.11.24", default-features = false, features = [
+    "builder",
+    "hostname",
+    "ring",
+    "rustls-native-certs",
+    "smtp-transport",
+    "tokio1",
+    "tokio1-rustls",
+] }
+log = { version = "0.4.35", features = ["std", "serde", "release_max_level_info"] }
+mail-parser = "1.0.3"
+notify = { version = "9.0.0", features = ["tokio"] }
+notify-debouncer-mini = { version = "0.8.0", features = ["tokio"] }
+oo7 = { version = "0.7.3", default-features = false, features = ["tokio", "native_crypto"] }
+parking_lot = "0.13.0"
+rmcp = { version = "3.12.0", default-features = false, features = [
+    "base64",
+    "macros",
+    "schemars",
+    "server",
+    "transport-io",
+] }
+rustix = { version = "1.1.6", features = ["fs", "process"] }
+rustls = { version = "0.23.46", default-features = false, features = ["logging", "ring", "std", "tls12"] }
+rustls-native-certs = "0.8.5"
+schemars = "1.2.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+serial_test = "4.0.1"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["full"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["logging", "ring", "tls12"] }
+toml = "1.2.3"
+url = "2.5.9"
+uuid = { version = "1.29.3", features = ["v4", "fast-rng"] }
+zbus = { version = "6.6.0", default-features = false, features = [
+    "p2p",
+    "proxy",
+    "tokio",
+    "tracing",
+] }
+
+# Optimize pure-Rust image codecs in dev/test builds so 4K/5K/8K desktop screenshot
+# decoding and downscaling run at near-release speed during `--dev` sessions.
+[profile.dev.package.image]
+opt-level = 2
+[profile.dev.package.zune-jpeg]
+opt-level = 2
+[profile.dev.package.zune-core]
+opt-level = 2
+[profile.dev.package.png]
+opt-level = 2
+[profile.dev.package.image-webp]
+opt-level = 2
+[profile.dev.package.fdeflate]
+opt-level = 2
+[profile.dev.package.miniz_oxide]
+opt-level = 2

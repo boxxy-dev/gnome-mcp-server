@@ -1,0 +1,24 @@
+[package]
+name = "gnome-mcp-sys-utils"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Leaf-level environment, config root, dev/ephemeral mode, and bounded image utilities for gnome-mcp-server"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+base64.workspace = true
+image.workspace = true
+log.workspace = true
+parking_lot.workspace = true
+rustix.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serial_test.workspace = true
+tempfile.workspace = true

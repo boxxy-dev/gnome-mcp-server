@@ -1,0 +1,21 @@
+[package]
+name = "gnome-mcp-scenario-runner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Deterministic headless E2E MCP client/server test harness for gnome-mcp-server"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+gnome-mcp-core.workspace = true
+gnome-mcp-server = { path = "../app" }
+rmcp = { workspace = true, features = ["client"] }
+serde_json.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

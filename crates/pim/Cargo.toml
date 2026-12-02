@@ -1,0 +1,32 @@
+[package]
+name = "gnome-mcp-pim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "GNOME Online Accounts + Evolution Data Server full read/write tools and MCP resources for Mail, Calendar, Tasks, and Contacts"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-imap.workspace = true
+calcard.workspace = true
+chrono.workspace = true
+futures-util.workspace = true
+glib.workspace = true
+gnome-mcp-core.workspace = true
+lettre.workspace = true
+mail-parser.workspace = true
+oo7.workspace = true
+rmcp.workspace = true
+rustls.workspace = true
+rustls-native-certs.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+uuid.workspace = true
+zbus.workspace = true

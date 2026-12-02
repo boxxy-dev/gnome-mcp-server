@@ -1,0 +1,25 @@
+[package]
+name = "gnome-mcp-capture"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Multimodal GNOME screenshots (screen/window/interactive) and perceptual OKLCH/Hex pixel color picker"
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ashpd.workspace = true
+chrono.workspace = true
+futures-util.workspace = true
+gnome-mcp-core.workspace = true
+gnome-mcp-sys-utils.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+url.workspace = true
+zbus.workspace = true
