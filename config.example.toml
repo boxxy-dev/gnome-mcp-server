@@ -6,6 +6,9 @@
 [general]
 # When true, strips all mutating and destructive tools from the server router.
 read_only = false
+# Automatically install and enable the bundled `gnome-mcp-bridge@boxxy.dev` GNOME Shell
+# extension when `gnome-mcp-server` starts in a GNOME session.
+auto_install_extension = true
 
 [capture]
 # Maximum long-edge dimension (pixels) for inline multimodal screenshots returned to LLMs.

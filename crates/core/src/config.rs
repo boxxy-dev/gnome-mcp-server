@@ -17,11 +17,28 @@ pub struct ServerConfig {
     pub security: SecurityConfig,
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+const fn default_true() -> bool {
+    true
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(default)]
 pub struct GeneralConfig {
     /// Strips all mutating and destructive tools from the router when `true`.
     pub read_only: bool,
+    /// Automatically installs and enables the bundled `gnome-mcp-bridge@boxxy.dev`
+    /// GNOME Shell extension when `gnome-mcp-server` starts on a GNOME session.
+    #[serde(default = "default_true")]
+    pub auto_install_extension: bool,
+}
+
+impl Default for GeneralConfig {
+    fn default() -> Self {
+        Self {
+            read_only: false,
+            auto_install_extension: true,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]

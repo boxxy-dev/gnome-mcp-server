@@ -66,3 +66,10 @@ pub fn current_desktop() -> String {
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| String::from("unknown"))
 }
+
+/// Returns `true` when `XDG_CURRENT_DESKTOP` or `DESKTOP_SESSION` identifies a GNOME session.
+#[must_use]
+pub fn is_gnome_desktop() -> bool {
+    std::env::var("XDG_CURRENT_DESKTOP").is_ok_and(|v| v.to_ascii_uppercase().contains("GNOME"))
+        || std::env::var("DESKTOP_SESSION").is_ok_and(|v| v.to_ascii_lowercase().contains("gnome"))
+}

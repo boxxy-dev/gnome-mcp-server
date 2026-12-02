@@ -1,6 +1,6 @@
 # GNOME-MCP-Server Agents & Architecture
 
-`gnome-mcp-server` is a high-performance, security-hardened, modular **Model Context Protocol (MCP)** server written in Rust for full-spectrum operation of the **GNOME Desktop Environment** (GNOME 46–51+, Wayland-first with graceful X11 fallback).
+`gnome-mcp-server` is a high-performance, security-hardened, modular **Model Context Protocol (MCP)** server written in Rust for full-spectrum operation of the **GNOME Desktop Environment** (GNOME 51+, Wayland-first with graceful X11 fallback).
 
 It is designed as a first-class desktop authority for **`boxxy-terminal`** (`boxxy-mcp` / Boxxy Claw), **`opencode`**, and any standards-compliant MCP client (Goose, Claude Code, Cursor, Codex, Local LLM clients). Unlike basic desktop wrappers that rely on `org.gnome.Shell.Eval` in `unsafe_mode`, `gnome-mcp-server` pairs pure-Rust async D-Bus/Portal/AT-SPI2 crates with an optional, zero-`eval` companion GNOME Shell extension (`gnome-mcp-bridge@boxxy.dev`) to safely inspect and operate every layer of GNOME.
 
@@ -11,7 +11,7 @@ It is designed as a first-class desktop authority for **`boxxy-terminal`** (`box
 Following `boxxy-terminal` conventions, `gnome-mcp-server` provides deep runtime visibility and clean isolation:
 
 - **Ghostty/Boxxy-Style CLI (`gnome-mcp-cli` + `gnome_mcp_sys_utils::env`):** Follows the `gnome-mcp-server [+action] [options]` grammar:
-  - **Without a `+action`:** Starts the MCP server over non-blocking Linux `stdio` pipes (`rmcp::transport::io::stdio_pipes()`) by default, or over Streamable HTTP (`--transport http --bind 127.0.0.1:<port>`). In `stdio` mode, `stdout` is reserved **exclusively** for JSON-RPC frames; all logs and diagnostics write strictly to `stderr` or optional rotating log files.
+  - **Without a `+action`:** Starts the MCP server over non-blocking Linux `stdio` pipes (`rmcp::transport::io::stdio_pipes()`) by default. On GNOME sessions (outside `--ephemeral` mode, controlled by `general.auto_install_extension = true` and `GNOME_MCP_AUTO_EXTENSION`), it automatically syncs and enables the bundled `gnome-mcp-bridge@boxxy.dev` GNOME Shell extension in the background without touching `stdout`. In `stdio` mode, `stdout` is reserved **exclusively** for JSON-RPC frames; all logs and diagnostics write strictly to `stderr` or optional rotating log files.
   - **With a `+action`:** Executes headlessly and exits immediately:
     - `+version` — Prints server version, Git commit hash, Rust toolchain, and supported MCP protocol versions (`2026-07-28` / `2025-11-25`).
     - `+doctor` — Audits Session D-Bus, System D-Bus, AT-SPI2 Accessibility Bus, GNOME Shell version, `gnome-mcp-bridge@boxxy.dev` extension status, XDG Desktop Portals, PipeWire/WirePlumber, NetworkManager, BlueZ, UPower, Evolution Data Server, and LocalSearch/Tracker3, rendering a capability readiness matrix.
@@ -46,7 +46,7 @@ Following `boxxy-terminal` conventions, `gnome-mcp-server` provides deep runtime
   - `gio` v0.22 (`v2_80`, strictly isolated behind `tokio::task::spawn_blocking` workers for `GSettingsSchemaSource` introspection, `GSettings` writes, `.desktop` `GAppInfo` queries, and XDG Trash operations).
   - `image` v0.25 (`png`, `jpeg`, `webp` with header-first `image::Limits` bomb guards and `[profile.dev.package.*] opt-level = 2` for fast multimodal screenshot encoding in dev builds).
 - **Configuration & Hot-Reload:** `toml` v1.2, `serde` / `serde_json`, `schemars`, `notify` v9.0 + `notify-debouncer-mini` v0.8 (`tokio` feature).
-- **GNOME Shell Companion Extension (`extension/`):** GJS ESM targeting **GNOME Shell 46–51+**, exposing `dev.boxxy.GnomeMcp.Bridge1` over `Gio.DBus` with zero `eval()` and zero `unsafe_mode` requirement.
+- **GNOME Shell Companion Extension (`extension/`):** GJS ESM targeting **GNOME Shell 51+**, exposing `dev.boxxy.GnomeMcp.Bridge1` over `Gio.DBus` with zero `eval()` and zero `unsafe_mode` requirement.
 
 ---
 

@@ -49,6 +49,12 @@ pub const ENV_SPECS: &[EnvSpec] = &[
         description: "Force global read-only mode regardless of config.toml.",
     },
     EnvSpec {
+        name: "GNOME_MCP_AUTO_EXTENSION",
+        default_hint: "1",
+        sensitivity: EnvSensitivity::Public,
+        description: "Automatically install and enable the bundled gnome-mcp-bridge@boxxy.dev Shell extension on startup.",
+    },
+    EnvSpec {
         name: "GNOME_MCP_DEBUG_RPC",
         default_hint: "0",
         sensitivity: EnvSensitivity::Public,
@@ -102,6 +108,14 @@ pub fn debug_rpc_enabled() -> bool {
 #[must_use]
 pub fn read_only_override() -> bool {
     crate::dev_mode::cli_read_only() || env_truthy("GNOME_MCP_READ_ONLY")
+}
+
+/// Optional boolean override from `GNOME_MCP_AUTO_EXTENSION`.
+#[must_use]
+pub fn auto_extension_override() -> Option<bool> {
+    std::env::var("GNOME_MCP_AUTO_EXTENSION")
+        .ok()
+        .and_then(|v| parse_bool_str(&v))
 }
 
 /// Terminal-safe secret masker. Reveals a 4-character prefix only when the value

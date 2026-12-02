@@ -53,6 +53,9 @@ async fn main() -> ExitCode {
         }
     };
 
+    let auto_install_ext = gnome_mcp_sys_utils::env::auto_extension_override()
+        .unwrap_or(config.general.auto_install_extension);
+
     let server = build_default_server(config_dir.clone(), config);
 
     if let Some(action) = &invocation.action {
@@ -63,6 +66,10 @@ async fn main() -> ExitCode {
                 ExitCode::FAILURE
             }
         };
+    }
+
+    if auto_install_ext {
+        tokio::spawn(gnome_mcp_cli::extension_cmd::auto_ensure_extension_on_startup());
     }
 
     spawn_config_watcher(config_dir, server.clone());

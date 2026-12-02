@@ -63,6 +63,8 @@ jobs:
 
       - name: Build release binary
         if: steps.check.outputs.should_run == 'true'
+        env:
+          GIT_HASH: ${{ github.sha }}
         run: |
           cargo build --release --locked --bin gnome-mcp-server
           strip target/release/gnome-mcp-server

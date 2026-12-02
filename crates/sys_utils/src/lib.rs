@@ -25,4 +25,4 @@ pub use image::{
     InlineImageFormat, InlineScreenshotOutput, SysImageError, encode_inline_screenshot,
     encode_rgba_inline,
 };
-pub use platform::{SessionType, current_desktop, is_flatpak, session_type};
+pub use platform::{SessionType, current_desktop, is_flatpak, is_gnome_desktop, session_type};

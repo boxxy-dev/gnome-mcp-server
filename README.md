@@ -1,6 +1,6 @@
 # GNOME MCP Server
 
-A **Model Context Protocol (MCP)** server for the **GNOME Desktop Environment** (GNOME 46–51+, Wayland-first). Built in Rust for **boxxy-terminal**, **opencode**, Claude Code, Goose, and other MCP clients.
+A **Model Context Protocol (MCP)** server for the **GNOME Desktop Environment** (GNOME 51+). Built in Rust for **boxxy-terminal**, **opencode**, Claude Code, Goose, and other MCP clients.
 
 No `unsafe_mode` required — uses standard D-Bus, XDG Portals, AT-SPI2, and an optional zero-`eval` GNOME Shell extension.
 
@@ -24,8 +24,9 @@ cargo install --path crates/app
 
 ### Post-Install Setup
 
+When `gnome-mcp-server` starts in a GNOME session, it automatically installs and enables the bundled `gnome-mcp-bridge@boxxy.dev` GNOME Shell extension (configurable via `auto_install_extension` in `config.toml` or `GNOME_MCP_AUTO_EXTENSION=0`). You can also manage or verify it manually:
+
 ```bash
-# Optional: install the companion GNOME Shell extension for full window/clipboard support
 gnome-mcp-server +extension install
 gnome-mcp-server +extension enable
 

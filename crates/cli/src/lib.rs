@@ -13,6 +13,8 @@ use rmcp::model::{CallToolRequestParams, ClientConfig, ProtocolVersion};
 use rmcp::{ClientHandler, ServiceExt};
 use std::path::PathBuf;
 
+pub const GIT_HASH: &str = env!("GIT_HASH");
+
 /// Command-line flags accepted when starting `gnome-mcp-server` or running `+actions`.
 #[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Clone, Parser)]
@@ -256,7 +258,12 @@ fn parse_flags_only(bin: &str, tail: &[String]) -> Result<CliFlags, String> {
 pub async fn run_early_action(action: &PlusAction) -> Result<bool, String> {
     match action {
         PlusAction::Version => {
-            println!("gnome-mcp-server {}", env!("CARGO_PKG_VERSION"));
+            if GIT_HASH.is_empty() || GIT_HASH == "unknown" {
+                println!("gnome-mcp-server {}", env!("CARGO_PKG_VERSION"));
+            } else {
+                println!("gnome-mcp-server {}+{GIT_HASH}", env!("CARGO_PKG_VERSION"));
+            }
+            println!("git-commit: {GIT_HASH}");
             println!("mcp-protocols: 2026-07-28, 2025-11-25");
             println!("rust-edition: 2024");
             Ok(true)
@@ -321,6 +328,7 @@ pub async fn run_server_action(action: &PlusAction, server: GnomeMcpServer) -> R
             if *json {
                 let payload = serde_json::json!({
                     "version": env!("CARGO_PKG_VERSION"),
+                    "git_commit": GIT_HASH,
                     "desktop": gnome_mcp_sys_utils::current_desktop(),
                     "session_type": gnome_mcp_sys_utils::session_type().as_str(),
                     "gnome_shell_version": shell_ver,
