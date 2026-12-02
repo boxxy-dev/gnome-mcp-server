@@ -6,9 +6,25 @@ No `unsafe_mode` required — uses standard D-Bus, XDG Portals, AT-SPI2, and an 
 
 ## Quick Start
 
+### Nightly Binary (Linux x86_64)
+
+Prebuilt nightly binaries (with the companion GNOME Shell extension bundled inside) are published on the [Nightly Release](https://github.com/boxxy-dev/gnome-mcp-server/releases/tag/nightly) page:
+
+```bash
+curl -LO https://github.com/boxxy-dev/gnome-mcp-server/releases/download/nightly/gnome-mcp-server-nightly-x86_64-unknown-linux-gnu.tar.gz
+tar -xzf gnome-mcp-server-nightly-x86_64-unknown-linux-gnu.tar.gz
+install -Dm755 gnome-mcp-server ~/.local/bin/gnome-mcp-server
+```
+
+### Build from Source
+
 ```bash
 cargo install --path crates/app
+```
 
+### Post-Install Setup
+
+```bash
 # Optional: install the companion GNOME Shell extension for full window/clipboard support
 gnome-mcp-server +extension install
 gnome-mcp-server +extension enable
@@ -16,6 +32,8 @@ gnome-mcp-server +extension enable
 # Check desktop readiness
 gnome-mcp-server +doctor
 ```
+
+> When upgrading to a newer nightly binary, re-run `gnome-mcp-server +extension install` to update the on-disk extension files (and log out/in on Wayland if the extension changed). A standalone `gnome-mcp-bridge@boxxy.dev.shell-extension.zip` is also attached to the nightly release for `gnome-extensions install`.
 
 ## MCP Client Setup
 
